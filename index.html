@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #160d2e, #51245e, #9b3d75);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            padding: 35px 25px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, .09);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 50px rgba(0, 0, 0, .3);
+        }
+
+        .emoji {
+            font-size: 65px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        h1 {
+            color: #ffb6d9;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 48px;
+            color: #ffd4ec;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff72bb;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #fce8f5;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff75ae, #ffb4d5);
+            color: #4b1640;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #ff9ac9;
+        }
+
+        #surat {
+            display: none;
+            margin-top: 25px;
+            text-align: left;
+            animation: muncul 1s ease;
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #isiSurat {
+            white-space: pre-line;
+            font-size: 15px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #e9c5df;
+        }
+
+        /* FOTO + HIASAN */
+        .foto {
+            display: none;
+            position: fixed;
+            top: 50%;
+            width: max-content;
+            text-align: center;
+            z-index: 2;
+            animation: muncul 1.5s ease;
+        }
+
+        .foto-kiri {
+            left: calc((100vw - 520px) / 4);
+            translate: -50% -50%;
+        }
+
+        .foto-kanan {
+            right: calc((100vw - 520px) / 4);
+            translate: 50% -50%;
+        }
+
+        .bingkai {
+            position: relative;
+            display: inline-block;
+            padding: 10px;
+        }
+
+        .bingkai img {
+            display: block;
+            max-width: calc((100vw - 520px) / 2 - 70px);
+            max-height: 65vh;
+            border: 4px solid #fff;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(255, 114, 187, .5);
+        }
+
+        /* sudut emas kiri atas dan kanan bawah */
+        .bingkai::before,
+        .bingkai::after {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border: 0 solid #f5d08a;
+        }
+
+        .bingkai::before {
+            top: 0;
+            left: 0;
+            border-width: 3px 0 0 3px;
+        }
+
+        .bingkai::after {
+            bottom: 0;
+            right: 0;
+            border-width: 0 3px 3px 0;
+        }
+
+        /* garis emas dengan bunga kecil */
+        .hias {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 15%;
+            color: #f5d08a;
+        }
+
+        .hias::before,
+        .hias::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #f5d08a;
+        }
+
+        .tulisan {
+            font-family: 'Segoe Script', cursive;
+            font-size: 18px;
+            color: #ffd4ec;
+        }
+
+        body.terbuka .foto {
+            display: block;
+        }
+
+        /* HP: dua foto berjajar di atas, tulisan bergulir di bawahnya */
+        @media (max-width: 850px) {
+            .foto {
+                top: 6px;
+            }
+
+            .foto-kiri {
+                left: 26%;
+                translate: -50% 0;
+            }
+
+            .foto-kanan {
+                right: 26%;
+                translate: 50% 0;
+            }
+
+            .bingkai {
+                padding: 5px;
+            }
+
+            .bingkai img {
+                max-width: 40vw;
+                max-height: 24vh;
+                border-width: 2px;
+            }
+
+            .bingkai::before,
+            .bingkai::after {
+                width: 22px;
+                height: 22px;
+            }
+
+            .hias {
+                margin: 2px 10%;
+                font-size: 12px;
+            }
+
+            .hias:last-child {
+                display: none;
+            }
+
+            .tulisan {
+                font-size: 13px;
+            }
+
+            /* latar di belakang foto agar tulisan tidak bertabrakan */
+            body.terbuka::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: calc(24vh + 70px);
+                background: #241239;
+                z-index: 1;
+            }
+
+            body.terbuka .container {
+                align-items: flex-start;
+                padding: calc(24vh + 80px) 14px 20px;
+            }
+
+            body.terbuka .container {
+                z-index: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="foto foto-kiri">
+        <div class="hias">✿</div>
+        <div class="bingkai"><img src="foto2.jpeg" alt="Foto kita"></div>
+        <div class="tulisan">Aku &amp; Kamu</div>
+        <div class="hias">♥</div>
+    </div>
+    <div class="foto foto-kanan">
+        <div class="hias">✿</div>
+        <div class="bingkai"><img src="foto.jpeg" alt="Foto kita"></div>
+        <div class="tulisan">Selalu Bersama</div>
+        <div class="hias">♥</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+
+            <div class="emoji">💌</div>
+
+            <h1>Happy New Year</h1>
+            <h2>2027 ❤️</h2>
+
+            <p>
+                Ada sesuatu yang ingin aku sampaikan
+                buat seseorang yang spesial...
+            </p>
+
+            <button onclick="bukaSurat()" id="tombol">
+                Buka Pesan Cinta 💗
+            </button>
+
+            <div id="surat">
+                <p id="isiSurat"></p>
+            </div>
+
+            <div class="footer">
+                Made with love, specially for you ❤️
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Taruh file lagu bernama lagu.mp3 di folder yang sama -->
+    <audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+
+    <script>
+
+        // MUSIK
+        const lagu = document.getElementById("lagu");
+        let audioCtx, volumeUtama, pengulang;
+
+        // Angka = tinggi nada, 0 = jeda
+        const melodi = [
+            76, 0, 79, 76, 84, 0, 79, 0,
+            74, 0, 79, 74, 83, 0, 79, 0,
+            72, 76, 81, 0, 84, 83, 81, 0,
+            77, 81, 84, 0, 83, 0, 79, 0
+        ];
+        const bas = [48, 43, 45, 41];
+
+        function bunyi(not, durasi, keras, jenis) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const t = audioCtx.currentTime;
+
+            osc.type = jenis;
+            osc.frequency.value = 440 * Math.pow(2, (not - 69) / 12);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.exponentialRampToValueAtTime(keras, t + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + durasi);
+
+            osc.connect(gain).connect(volumeUtama);
+            osc.start(t);
+            osc.stop(t + durasi);
+        }
+
+        function mainkanMelodi() {
+            if (audioCtx) return;
+
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            volumeUtama = audioCtx.createGain();
+            volumeUtama.gain.value = 0.2;
+            volumeUtama.connect(audioCtx.destination);
+
+            let langkah = 0;
+
+            pengulang = setInterval(() => {
+                const i = langkah % melodi.length;
+                const akar = bas[Math.floor(i / 8)];
+
+                if (melodi[i]) bunyi(melodi[i], 0.7, 0.8, "sine");
+                if (i % 4 === 0) bunyi(akar, 0.8, 0.7, "triangle");
+                if (i % 4 === 2) bunyi(akar + 19, 0.3, 0.3, "triangle");
+
+                langkah++;
+            }, 230);
+        }
+
+        function mulaiMusik() {
+            lagu.volume = 0.7;
+            lagu.play().catch(mainkanMelodi);
+        }
+
+        // Suara mengecil pelan lalu berhenti
+        function hentikanMusik() {
+            const pudar = setInterval(() => {
+                if (audioCtx) volumeUtama.gain.value *= 0.85;
+                lagu.volume = Math.max(0, lagu.volume - 0.05);
+
+                if (lagu.volume === 0) {
+                    clearInterval(pudar);
+                    clearInterval(pengulang);
+                    lagu.pause();
+                    if (audioCtx) audioCtx.close();
+                }
+            }, 250);
+        }
+
+
+        // ISI PESAN ROMANTIS
+        const pesan = `
+Haiii sayangkuuu! 🥰❤️
+
+SELAMAT TAHUN BARU 2027 YAAA!!!
+
+Tidak terasa ya, sekarang kita sudah
+memasuki tahun yang baru.
+
+Tahun boleh berganti, kalender boleh berubah,
+tapi satu hal yang tidak akan berubah...
+
+AKU MASIH SAYANG SAMAA KAMU! ❤️
+
+Di tahun 2027 ini aku punya banyak harapan
+dan doa untuk kamu.
+
+Semoga kamu selalu diberikan kesehatan,
+kebahagiaan, rezeki yang lancar,
+dan semua impianmu bisa tercapai.
+
+Semoga semua hal yang sedang kamu perjuangkan
+bisa mendapatkan hasil yang indah.
+
+Dan kalau kamu sedang capek,
+jangan lupa istirahat ya, sayang.
+
+Oh iya, kamu tau gaak...
+
+Kenapaa aku suka banget tahun baru?
+
+Karena setiap tahun berganti,
+aku selalu punya kesempatan baru
+untuk mencintai kamu lebih dari sebelumnya. 🥰
+
+Aku memang nggak bisa janji
+kalau setiap hari bakal selalu sempurna.
+
+Kadang mungkin kita beda pendapat,
+kadang saling ngambek,
+kadang juga berantem gara-gara hal kecil.
+
+Tapi satu hal yang perlu kamu tahu,
+aku nggak pernah bosan untuk memilih kamu.
+
+Ingat ya, kalau nanti ada yang nanya
+apa hadiah terbaik di tahun ini?
+
+Aku bakal jawab:
+MASIH BISA SAMA KAMU ITU SUDAH LEBIH DARI CUKUP! ❤️
+
+Terima kasih yaa sudah hadir di hidup aku.
+Terima kasih juga sudah menjadi bagian
+dari cerita yang aku jalani.
+
+Maaf kalau selama ini aku masih banyak kurangnya,
+masih sering bikin kamu kesal,
+atau terkadang belum bisa memahami kamu.
+
+Aku tidak berharap hubungan kita
+selalu berjalan sempurna.
+
+Aku hanya berharap kita selalu punya alasan
+untuk saling memahami, saling memperbaiki,
+dan saling memilih satu sama lain.
+
+Semoga di tahun 2027 ini
+kita punya lebih banyak cerita indah,
+lebih banyak tawa,
+dan lebih banyak kenangan bersama.
+
+Sekali lagi...
+
+HAPPY NEW YEAR, MY LOVE! 🎆
+
+I LOVE YOU SO MUCH! ❤️
+`;
+
+        // FUNGSI MENAMPILKAN SURAT
+        function bukaSurat() {
+
+            mulaiMusik();
+            document.body.classList.add("terbuka"); // tampilkan foto
+
+            document.getElementById("tombol").style.display = "none";
+
+            // Sembunyikan judul, pembuka, dan footer
+            document.querySelectorAll(".emoji, h1, h2, .card > p, .footer")
+                .forEach(el => el.style.display = "none");
+
+            const surat = document.getElementById("surat");
+            surat.style.display = "block";
+            surat.style.marginTop = "0";
+            window.scrollTo(0, 0);
+
+            const isi = document.getElementById("isiSurat");
+
+            const huruf = Array.from(pesan); // supaya emoji tidak terpotong
+            let index = 0;
+
+            function ketik() {
+                if (index < huruf.length) {
+                    isi.textContent += huruf[index];
+                    index++;
+
+                    // Layar ikut turun mengikuti tulisan
+                    window.scrollTo(0, document.documentElement.scrollHeight);
+
+                    setTimeout(ketik, 35);
+                } else {
+                    hentikanMusik();
+                }
+            }
+
+            ketik();
+        }
+
+    </script>
+
+</body>
+
+</html>
